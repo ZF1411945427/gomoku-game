@@ -155,7 +155,9 @@ export class Board {
    * @returns {number} - 数组索引
    */
   getIndex(pos) {
-    return Math.round(pos / this.cellSize) - 1;
+    const index = Math.round(pos / this.cellSize) - 1;
+    // 添加边界检查，防止索引越界
+    return Math.max(0, Math.min(index, this.size - 1));
   }
 
   /**

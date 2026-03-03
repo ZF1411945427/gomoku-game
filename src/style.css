@@ -97,3 +97,70 @@ h1 {
     transform: scale(1.05);
   }
 }
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  /* 容器适配 */
+  .container {
+    padding: 15px;
+    border-radius: 12px;
+    margin: 10px;
+    width: calc(100% - 20px);
+  }
+
+  /* 标题缩小 */
+  h1 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+  }
+
+  /* 游戏信息区域垂直布局 */
+  .game-info {
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin-bottom: 15px;
+  }
+
+  /* 玩家信息显示 */
+  #current-player {
+    font-size: 1em;
+  }
+
+  /* 按钮样式调整 */
+  #restart-btn {
+    padding: 8px 16px;
+    font-size: 0.9em;
+  }
+
+  /* 棋盘容器最大宽度限制 */
+  #game-board {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* 获胜信息字体缩小 */
+  .winner-message {
+    font-size: 1.2em;
+    margin-top: 15px;
+  }
+}
+
+/* 超小屏幕适配 */
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 1.5em;
+  }
+
+  #current-player {
+    font-size: 0.9em;
+  }
+
+  .winner-message {
+    font-size: 1em;
+  }
+}

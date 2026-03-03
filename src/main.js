@@ -16,6 +16,9 @@ class GomokuApp {
     this.restartBtn = document.getElementById('restart-btn');
     this.winnerMessage = document.getElementById('winner-message');
 
+    // 初始化画布尺寸（响应式）
+    this.initCanvasSize();
+
     // 创建棋盘和游戏实例
     this.board = new Board(this.canvas, 15);
     this.game = new Game(this.board);
@@ -29,6 +32,18 @@ class GomokuApp {
   }
 
   /**
+   * 初始化画布尺寸 - 根据容器大小自适应
+   */
+  initCanvasSize() {
+    const container = this.canvas.parentElement;
+    const maxSize = Math.min(container.clientWidth - 60, 600);
+    this.canvas.width = maxSize;
+    this.canvas.height = maxSize;
+    this.canvas.style.width = maxSize + 'px';
+    this.canvas.style.height = maxSize + 'px';
+  }
+
+  /**
    * 绑定所有事件处理器
    */
   bindEvents() {
@@ -37,6 +52,39 @@ class GomokuApp {
 
     // 绑定重新开始按钮
     this.restartBtn.addEventListener('click', () => this.restart());
+
+    // 绑定窗口大小变化事件（防抖处理）
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => this.handleResize(), 250);
+    });
+  }
+
+  /**
+   * 处理窗口大小变化 - 重新计算画布尺寸并重绘
+   */
+  handleResize() {
+    // 保存当前棋盘状态
+    const pieces = this.board.pieces.map(row => [...row]);
+
+    // 重新初始化画布尺寸
+    this.initCanvasSize();
+
+    // 重新计算格子大小
+    this.board.cellSize = this.canvas.width / (this.board.size + 1);
+
+    // 重绘棋盘
+    this.board.draw();
+
+    // 恢复棋子
+    for (let i = 0; i < this.board.size; i++) {
+      for (let j = 0; j < this.board.size; j++) {
+        if (pieces[i][j] !== 0) {
+          this.board.drawPiece(i, j, pieces[i][j]);
+        }
+      }
+    }
   }
 
   /**

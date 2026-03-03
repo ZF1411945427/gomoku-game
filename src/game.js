@@ -8,6 +8,7 @@ export class Game {
     this.currentPlayer = 1;       // 当前玩家（1黑棋，2白棋）
     this.gameOver = false;        // 游戏是否结束
     this.winner = null;           // 获胜者
+    this.moveCount = 0;           // 落子计数器（用于优化平局检测）
 
     // 四个方向的偏移量（横、竖、左斜、右斜）
     this.directions = [
@@ -38,6 +39,9 @@ export class Game {
     if (!this.board.placePiece(row, col, this.currentPlayer)) {
       return null;
     }
+
+    // 增加落子计数
+    this.moveCount++;
 
     // 检查是否获胜
     if (this.checkWin(row, col)) {
@@ -134,15 +138,8 @@ export class Game {
    * @returns {boolean} - 是否平局
    */
   checkDraw() {
-    // 检查是否还有空位
-    for (let i = 0; i < this.board.size; i++) {
-      for (let j = 0; j < this.board.size; j++) {
-        if (this.board.isEmpty(i, j)) {
-          return false;
-        }
-      }
-    }
-    return true;
+    // 使用落子计数器优化，O(1) 时间复杂度
+    return this.moveCount >= this.board.size * this.board.size;
   }
 
   /**
@@ -152,6 +149,7 @@ export class Game {
     this.currentPlayer = 1;
     this.gameOver = false;
     this.winner = null;
+    this.moveCount = 0;  // 重置落子计数器
     this.board.clear();
   }
 
