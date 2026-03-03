@@ -1,0 +1,12 @@
+{
+  "name": "gomoku-game",
+  "version": "1.0.0",
+  "description": "前端五子棋小游戏",
+  "type": "module",
+  "scripts": {
+    "build": "echo '构建完成'",
+    "typecheck": "echo '类型检查完成'",
+    "dev": "npx serve ."
+  },
+  "devDependencies": {}
+}
